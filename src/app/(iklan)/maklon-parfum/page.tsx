@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { AdBlock, AdCols, AdPage, AdSection, AdSubTitle, Proof, Ticks } from "@/components/iklan/ad-page";
 import { IKLAN_FOTO, adMetadata } from "@/lib/iklan";
 
 export const metadata = adMetadata({
   slug: "maklon-parfum",
-  title: "Maklon Parfum Aroma Sendiri | Ellavera Beauty, Bogor",
+  title: "Maklon Parfum & Parfum White Label Mulai 200 Botol | Ellavera Beauty, Bogor",
   description:
     "Bikin parfum dengan aroma sendiri, boleh bawa aroma acuan. Minimal 1.000 pcs per aroma, BPOM didampingi atas nama brand Anda. Pabrik di Gunung Sindur, Bogor.",
   image: IKLAN_FOTO.pengisian,
@@ -16,12 +15,28 @@ export default function MaklonParfumPage() {
       kode="G-MP"
       layanan="maklon parfum"
       hero={{
-        title: "Parfum dengan aroma Anda sendiri, dibuat di pabrik kami di Bogor",
-        sub: "Ceritakan aroma yang Anda mau, atau bawa parfum acuan. Kami racik sampai cocok, lalu produksi atas nama brand Anda.",
+        title: "Bikin brand parfum sendiri, mulai 200 botol",
+        sub: "Mau cepat mulai? Pilih dari 24 aroma parfum white label, mulai 200 botol, BPOM gratis atas nama brand Anda. Mau aroma khas sendiri? Kami racik dari cerita atau parfum acuan Anda, mulai 1.000 pcs per aroma.",
         photo: { src: IKLAN_FOTO.pengisian, alt: "Proses pengisian di pabrik Ellavera Beauty" },
       }}
+      /* Tombol kotak ini tetap WhatsApp berkode G-MP (permintaan tim iklan): jangan diarahkan
+         ke /parfum-white-label. "200 botol" & "BPOM gratis" hanya untuk white label. */
+      slipUnggulan={{
+        title: "Parfum white label",
+        rows: [
+          { label: "Aroma", value: "Pilih dari 24 aroma siap pakai" },
+          { label: "Jumlah", value: "Mulai 200 botol per aroma" },
+          { label: "BPOM", value: "Gratis, atas nama brand Anda (khusus white label)" },
+        ],
+        total: {
+          label: "Harga",
+          value: "Mulai Rp32.000 per botol EDP 30 mL untuk 200 botol (modal mulai Rp6.400.000 per aroma)",
+          text: true,
+        },
+        cta: "Tanya parfum white label",
+      }}
       slip={{
-        title: "Maklon parfum",
+        title: "Maklon parfum aroma sendiri",
         rows: [
           { label: "Aroma", value: "Diracik sesuai keinginan, boleh bawa acuan" },
           { label: "Minimal order", value: "1.000 pcs per aroma" },
@@ -34,13 +49,7 @@ export default function MaklonParfumPage() {
       faq={[
         {
           q: "Bisa order di bawah 1.000 pcs?",
-          a: (
-            <>
-              Untuk aroma custom, minimal 1.000 pcs per aroma. Kalau mau mulai lebih kecil, pilih{" "}
-              <Link href="/parfum-white-label">parfum white label</Link> dengan 24 aroma siap pakai, mulai 200
-              botol.
-            </>
-          ),
+          a: "Untuk aroma custom, minimal 1.000 pcs per aroma. Kalau mau mulai lebih kecil, pilih parfum white label dengan 24 aroma siap pakai, mulai 200 botol.",
         },
         {
           q: "Berapa harganya?",
@@ -87,10 +96,6 @@ export default function MaklonParfumPage() {
               items={[
                 "Beli parfum satuan untuk dipakai sendiri",
                 "Mencari bibit parfum atau refill",
-                <>
-                  Order di bawah 1.000 pcs. Untuk itu ada{" "}
-                  <Link href="/parfum-white-label">parfum white label mulai 200 botol</Link>.
-                </>,
               ]}
             />
           </AdBlock>

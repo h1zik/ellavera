@@ -14,6 +14,13 @@ import {
 
 export type SlipRow = { label: string; value: string };
 
+/** Isi satu kotak ringkasan: judul, baris, dan baris total. */
+export type SlipData = {
+  title: string;
+  rows: SlipRow[];
+  total: SlipRow & { text?: boolean };
+};
+
 export type AdPageProps = {
   kode: KodeHalaman;
   /** Dipakai di pesan WhatsApp, mis. "maklon parfum". */
@@ -24,12 +31,13 @@ export type AdPageProps = {
     photo: { src: string; alt: string };
   };
   /** Slip harga di atas foto hero. */
-  slip: {
-    title: string;
-    rows: SlipRow[];
-    total: SlipRow & { text?: boolean };
-    note: string;
-  };
+  slip: SlipData & { note: string };
+  /**
+   * Kotak tawaran kedua (opsional). Kalau diisi, hero memakai susunan dua kotak: kotak ini
+   * di atas (HP, desktop) atau di kiri (tablet) `slip`, dengan tombol WhatsApp-nya sendiri
+   * berteks `cta`. Tombolnya memakai `kode` & `layanan` halaman, sama seperti tombol lain.
+   */
+  slipUnggulan?: SlipData & { cta: string };
   /** Alur order: "custom" (maklon) atau "white-label". */
   alur: keyof typeof ALUR;
   faq: { q: string; a: ReactNode }[];
@@ -81,6 +89,28 @@ function WaIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z" />
     </svg>
+  );
+}
+
+/** Baris-baris slip + baris total. Pembungkus `.ad-slip` dan judulnya diatur pemanggil. */
+function SlipRows({ slip }: { slip: SlipData }) {
+  return (
+    <dl>
+      {slip.rows.map((row) => (
+        <div className="ad-slip-row" key={row.label}>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+      <div
+        className={
+          slip.total.text ? "ad-slip-row ad-slip-total ad-slip-total--text" : "ad-slip-row ad-slip-total"
+        }
+      >
+        <dt>{slip.total.label}</dt>
+        <dd>{slip.total.value}</dd>
+      </div>
+    </dl>
   );
 }
 
@@ -219,10 +249,40 @@ export function TermasukHarga() {
  * panel berbingkai hitam, tombol retro. Header, hero, pabrik, alur order, FAQ, formulir,
  * footer, dan bar HP sama di semua halaman; isi khususnya lewat props & `children`.
  */
-export async function AdPage({ kode, layanan, hero, slip, alur, faq, jumlahOptions, children }: AdPageProps) {
+export async function AdPage({
+  kode,
+  layanan,
+  hero,
+  slip,
+  slipUnggulan,
+  alur,
+  faq,
+  jumlahOptions,
+  children,
+}: AdPageProps) {
   const wa = { kode, layanan };
   const langkah = [...ALUR[alur], ...ALUR_AKHIR];
   const brand = await brandLook();
+
+  const heroTeks = (
+    <>
+      <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-balance text-[var(--retro-black)] md:text-5xl lg:text-[3.35rem]">
+        {hero.title}
+      </h1>
+      <p className="max-w-lg text-base font-medium leading-relaxed text-black/85 md:text-lg">{hero.sub}</p>
+      <div className="pt-1">
+        <WaLink {...wa} posisi="hero" className="ad-wa-button">
+          <WaIcon />
+          Konsultasi gratis lewat WhatsApp
+        </WaLink>
+      </div>
+      <ul className="flex flex-wrap gap-2 pt-2">
+        <li className="ad-pill">Pabrik sendiri di Gunung Sindur, Bogor</li>
+        <li className="ad-pill">CPKB Grade A</li>
+        <li className="ad-pill">Boleh kunjungi pabrik</li>
+      </ul>
+    </>
+  );
 
   return (
     <div className="retro-shell ad-shell" style={brand.style}>
@@ -256,63 +316,69 @@ export async function AdPage({ kode, layanan, hero, slip, alur, faq, jumlahOptio
 
           <main id="main-content" className="ad-stack flex flex-col gap-8 md:gap-10">
             <section className="retro-card mx-auto w-full max-w-6xl">
-              <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
-                <div className="space-y-5">
-                  <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-balance text-[var(--retro-black)] md:text-5xl lg:text-[3.35rem]">
-                    {hero.title}
-                  </h1>
-                  <p className="max-w-lg text-base font-medium leading-relaxed text-black/85 md:text-lg">
-                    {hero.sub}
-                  </p>
-                  <div className="pt-1">
-                    <WaLink {...wa} posisi="hero" className="ad-wa-button">
-                      <WaIcon />
-                      Konsultasi gratis lewat WhatsApp
-                    </WaLink>
-                  </div>
-                  <ul className="flex flex-wrap gap-2 pt-2">
-                    <li className="ad-pill">Pabrik sendiri di Gunung Sindur, Bogor</li>
-                    <li className="ad-pill">CPKB Grade A</li>
-                    <li className="ad-pill">Boleh kunjungi pabrik</li>
-                  </ul>
-                </div>
+              {slipUnggulan ? (
+                /* Dua kotak: kotak unggulan di puncak kolom kanan supaya terlihat tanpa scroll;
+                   foto mengisi sisa tinggi kolom kiri (desktop) atau turun ke bawah (HP). */
+                <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+                  <div className="space-y-5 lg:col-start-1 lg:row-start-1">{heroTeks}</div>
 
-                <div className="relative pb-2 lg:pb-12 lg:pl-10">
-                  <div className="hero-photo-frame aspect-[16/10] w-full lg:aspect-[4/5] lg:rotate-[1.25deg]">
+                  <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                    {/* Nilai "Harga" di sini bisa 3 baris: labelnya disejajarkan dengan baris pertama. */}
+                    <div className="grid gap-5 md:grid-cols-2 md:items-start lg:grid-cols-1 [&_.ad-slip-total]:items-baseline">
+                      <div className="ad-slip">
+                        <h2 className="ad-slip-head">{slipUnggulan.title}</h2>
+                        <div className="px-4 pb-4 pt-3">
+                          <SlipRows slip={slipUnggulan} />
+                          <WaLink {...wa} posisi="hero" className="ad-wa-button mt-4 w-full">
+                            <WaIcon />
+                            {slipUnggulan.cta}
+                          </WaLink>
+                        </div>
+                      </div>
+                      <div className="ad-slip">
+                        <h2 className="ad-slip-head">{slip.title}</h2>
+                        <div className="px-4 pb-4 pt-3">
+                          <SlipRows slip={slip} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-xs font-medium leading-snug text-black/60">{slip.note}</p>
+                  </div>
+
+                  <div className="hero-photo-frame mb-4 mr-4 aspect-[16/10] lg:col-start-1 lg:row-start-2 lg:aspect-auto lg:min-h-[12rem]">
                     <img
                       src={hero.photo.src}
                       alt={hero.photo.alt}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover lg:absolute lg:inset-0"
                       width={900}
-                      height={1125}
+                      height={563}
                     />
                   </div>
-                  <div className="ad-slip relative z-10 mx-auto -mt-10 w-[min(100%,22rem)] -rotate-1 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[22.5rem] lg:-rotate-2">
-                    <h2 className="ad-slip-head">{slip.title}</h2>
-                    <div className="px-4 pb-4 pt-3">
-                      <dl>
-                        {slip.rows.map((row) => (
-                          <div className="ad-slip-row" key={row.label}>
-                            <dt>{row.label}</dt>
-                            <dd>{row.value}</dd>
-                          </div>
-                        ))}
-                        <div
-                          className={
-                            slip.total.text
-                              ? "ad-slip-row ad-slip-total ad-slip-total--text"
-                              : "ad-slip-row ad-slip-total"
-                          }
-                        >
-                          <dt>{slip.total.label}</dt>
-                          <dd>{slip.total.value}</dd>
-                        </div>
-                      </dl>
-                      <p className="mt-2.5 text-xs font-medium leading-snug text-black/55">{slip.note}</p>
+                </div>
+              ) : (
+                <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+                  <div className="space-y-5">{heroTeks}</div>
+
+                  <div className="relative pb-2 lg:pb-12 lg:pl-10">
+                    <div className="hero-photo-frame aspect-[16/10] w-full lg:aspect-[4/5] lg:rotate-[1.25deg]">
+                      <img
+                        src={hero.photo.src}
+                        alt={hero.photo.alt}
+                        className="h-full w-full object-cover"
+                        width={900}
+                        height={1125}
+                      />
+                    </div>
+                    <div className="ad-slip relative z-10 mx-auto -mt-10 w-[min(100%,22rem)] -rotate-1 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[22.5rem] lg:-rotate-2">
+                      <h2 className="ad-slip-head">{slip.title}</h2>
+                      <div className="px-4 pb-4 pt-3">
+                        <SlipRows slip={slip} />
+                        <p className="mt-2.5 text-xs font-medium leading-snug text-black/55">{slip.note}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
             </section>
 
             {children}

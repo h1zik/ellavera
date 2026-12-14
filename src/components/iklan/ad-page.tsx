@@ -30,14 +30,18 @@ export type AdPageProps = {
     sub: string;
     photo: { src: string; alt: string };
   };
-  /** Slip harga di atas foto hero. */
-  slip: SlipData & { note: string };
   /**
-   * Kotak tawaran kedua (opsional). Kalau diisi, hero memakai susunan dua kotak: kotak ini
-   * di atas (HP, desktop) atau di kiri (tablet) `slip`, dengan tombol WhatsApp-nya sendiri
-   * berteks `cta`. Tombolnya memakai `kode` & `layanan` halaman, sama seperti tombol lain.
+   * Slip harga di atas foto hero. `keterangan` (opsional) = satu kalimat tambahan di dalam
+   * kotak, di bawah baris total.
    */
-  slipUnggulan?: SlipData & { cta: string };
+  slip: SlipData & { note: string; keterangan?: string };
+  /**
+   * Kotak tawaran kedua (opsional). Kalau diisi, hero memakai susunan dua kotak: `slip` dulu,
+   * lalu kotak ini di bawahnya (HP, desktop) atau di kanannya (tablet), dengan tombol
+   * WhatsApp-nya sendiri berteks `cta`. Tombolnya memakai `kode` & `layanan` halaman, sama
+   * seperti tombol lain.
+   */
+  slipKedua?: SlipData & { cta: string };
   /** Alur order: "custom" (maklon) atau "white-label". */
   alur: keyof typeof ALUR;
   faq: { q: string; a: ReactNode }[];
@@ -254,7 +258,7 @@ export async function AdPage({
   layanan,
   hero,
   slip,
-  slipUnggulan,
+  slipKedua,
   alur,
   faq,
   jumlahOptions,
@@ -316,8 +320,8 @@ export async function AdPage({
 
           <main id="main-content" className="ad-stack flex flex-col gap-8 md:gap-10">
             <section className="retro-card mx-auto w-full max-w-6xl">
-              {slipUnggulan ? (
-                /* Dua kotak: kotak unggulan di puncak kolom kanan supaya terlihat tanpa scroll;
+              {slipKedua ? (
+                /* Dua kotak di kolom kanan: `slip` di puncak, `slipKedua` di bawahnya;
                    foto mengisi sisa tinggi kolom kiri (desktop) atau turun ke bawah (HP). */
                 <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
                   <div className="space-y-5 lg:col-start-1 lg:row-start-1">{heroTeks}</div>
@@ -326,19 +330,24 @@ export async function AdPage({
                     {/* Nilai "Harga" di sini bisa 3 baris: labelnya disejajarkan dengan baris pertama. */}
                     <div className="grid gap-5 md:grid-cols-2 md:items-start lg:grid-cols-1 [&_.ad-slip-total]:items-baseline">
                       <div className="ad-slip">
-                        <h2 className="ad-slip-head">{slipUnggulan.title}</h2>
-                        <div className="px-4 pb-4 pt-3">
-                          <SlipRows slip={slipUnggulan} />
-                          <WaLink {...wa} posisi="hero" className="ad-wa-button mt-4 w-full">
-                            <WaIcon />
-                            {slipUnggulan.cta}
-                          </WaLink>
-                        </div>
-                      </div>
-                      <div className="ad-slip">
                         <h2 className="ad-slip-head">{slip.title}</h2>
                         <div className="px-4 pb-4 pt-3">
                           <SlipRows slip={slip} />
+                          {slip.keterangan ? (
+                            <p className="mt-3 text-sm font-semibold leading-snug text-black/80">
+                              {slip.keterangan}
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
+                      <div className="ad-slip">
+                        <h2 className="ad-slip-head">{slipKedua.title}</h2>
+                        <div className="px-4 pb-4 pt-3">
+                          <SlipRows slip={slipKedua} />
+                          <WaLink {...wa} posisi="hero" className="ad-wa-button mt-4 w-full">
+                            <WaIcon />
+                            {slipKedua.cta}
+                          </WaLink>
                         </div>
                       </div>
                     </div>

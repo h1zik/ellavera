@@ -15,13 +15,14 @@ export default function MaklonParfumPage() {
       kode="G-MP"
       layanan="maklon parfum"
       hero={{
-        title: "Bikin brand parfum sendiri, mulai 200 botol",
-        sub: "Mau cepat mulai? Pilih dari 24 aroma parfum white label, mulai 200 botol, BPOM gratis atas nama brand Anda. Mau aroma khas sendiri? Kami racik dari cerita atau parfum acuan Anda, mulai 1.000 pcs per aroma.",
+        title: "Maklon parfum dengan aroma khas brand Anda",
+        sub: "Ceritakan aroma yang Anda mau atau bawa parfum acuan, kami racik sampai cocok. Diproduksi di pabrik kami sendiri di Gunung Sindur, Bogor, minimal 1.000 pcs per aroma. Belum siap 1.000 pcs? Ada parfum white label: 24 aroma siap pakai, mulai 200 botol, BPOM gratis atas nama brand Anda.",
         photo: { src: IKLAN_FOTO.pengisian, alt: "Proses pengisian di pabrik Ellavera Beauty" },
       }}
-      /* Tombol kotak ini tetap WhatsApp berkode G-MP (permintaan tim iklan): jangan diarahkan
-         ke /parfum-white-label. "200 botol" & "BPOM gratis" hanya untuk white label. */
-      slipUnggulan={{
+      /* Kotak kedua, tampil setelah kotak maklon aroma sendiri. Tombolnya tetap WhatsApp
+         berkode G-MP (permintaan tim iklan): jangan diarahkan ke /parfum-white-label.
+         "200 botol" & "BPOM gratis" hanya untuk white label. */
+      slipKedua={{
         title: "Parfum white label",
         rows: [
           { label: "Aroma", value: "Pilih dari 24 aroma siap pakai" },
@@ -43,6 +44,7 @@ export default function MaklonParfumPage() {
           { label: "BPOM", value: "Didampingi, atas nama brand Anda" },
         ],
         total: { label: "Harga", value: "Lewat quotation setelah sampel disetujui", text: true },
+        keterangan: "Sampel custom Rp250.000 per produk, sudah termasuk 2 kali revisi.",
         note: "Semua harga belum termasuk PPN.",
       }}
       alur="custom"
@@ -54,6 +56,10 @@ export default function MaklonParfumPage() {
         {
           q: "Berapa harganya?",
           a: "Tergantung aroma, konsentrasi, dan botol yang dipilih. Harga dikirim lewat quotation setelah sampel disetujui, belum termasuk PPN.",
+        },
+        {
+          q: "Berapa biaya sampel?",
+          a: "Sampel custom Rp250.000 per produk, sudah termasuk 2 kali revisi. Untuk parfum white label, sampel Rp50.000 per aroma.",
         },
         {
           q: "BPOM-nya atas nama siapa?",

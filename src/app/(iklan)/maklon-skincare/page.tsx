@@ -68,7 +68,6 @@ export default function MaklonSkincarePage() {
                 "Membantu memilih kemasan",
                 "Mendampingi pendaftaran BPOM dan merek (HAKI) atas nama brand Anda",
                 "Produksi dan pengecekan mutu di pabrik bersertifikat CPKB Grade A",
-                HALAL,
               ]}
             />
           </AdBlock>

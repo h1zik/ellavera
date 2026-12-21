@@ -10,8 +10,6 @@ export const metadata = adMetadata({
   image: IKLAN_FOTO.pabrik,
 });
 
-const HALAL = "Sertifikasi halal untuk skincare sedang berjalan, didampingi penyelia halal kami.";
-
 export default function MaklonSkincarePage() {
   return (
     <AdPage
@@ -47,7 +45,6 @@ export default function MaklonSkincarePage() {
           q: "Berapa harganya?",
           a: "Tergantung formula, bahan, dan kemasan. Harga dikirim lewat quotation setelah sampel disetujui, belum termasuk PPN.",
         },
-        { q: "Bagaimana dengan halal?", a: HALAL },
         {
           q: "BPOM-nya atas nama siapa?",
           a: "Atas nama brand Anda. Kami dampingi prosesnya, termasuk pendaftaran merek.",

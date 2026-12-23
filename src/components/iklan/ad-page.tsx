@@ -35,13 +35,6 @@ export type AdPageProps = {
    * kotak, di bawah baris total.
    */
   slip: SlipData & { note: string; keterangan?: string };
-  /**
-   * Kotak tawaran kedua (opsional). Kalau diisi, hero memakai susunan dua kotak: `slip` dulu,
-   * lalu kotak ini di bawahnya (HP, desktop) atau di kanannya (tablet), dengan tombol
-   * WhatsApp-nya sendiri berteks `cta`. Tombolnya memakai `kode` & `layanan` halaman, sama
-   * seperti tombol lain.
-   */
-  slipKedua?: SlipData & { cta: string };
   /** Alur order: "custom" (maklon) atau "white-label". */
   alur: keyof typeof ALUR;
   faq: { q: string; a: ReactNode }[];
@@ -258,7 +251,6 @@ export async function AdPage({
   layanan,
   hero,
   slip,
-  slipKedua,
   alur,
   faq,
   jumlahOptions,
@@ -320,74 +312,31 @@ export async function AdPage({
 
           <main id="main-content" className="ad-stack flex flex-col gap-8 md:gap-10">
             <section className="retro-card mx-auto w-full max-w-6xl">
-              {slipKedua ? (
-                /* Dua kotak di kolom kanan: `slip` di puncak, `slipKedua` di bawahnya;
-                   foto mengisi sisa tinggi kolom kiri (desktop) atau turun ke bawah (HP). */
-                <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
-                  <div className="space-y-5 lg:col-start-1 lg:row-start-1">{heroTeks}</div>
+              <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+                <div className="space-y-5">{heroTeks}</div>
 
-                  <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                    {/* Nilai "Harga" di sini bisa 3 baris: labelnya disejajarkan dengan baris pertama. */}
-                    <div className="grid gap-5 md:grid-cols-2 md:items-start lg:grid-cols-1 [&_.ad-slip-total]:items-baseline">
-                      <div className="ad-slip">
-                        <h2 className="ad-slip-head">{slip.title}</h2>
-                        <div className="px-4 pb-4 pt-3">
-                          <SlipRows slip={slip} />
-                          {slip.keterangan ? (
-                            <p className="mt-3 text-sm font-semibold leading-snug text-black/80">
-                              {slip.keterangan}
-                            </p>
-                          ) : null}
-                        </div>
-                      </div>
-                      <div className="ad-slip">
-                        <h2 className="ad-slip-head">{slipKedua.title}</h2>
-                        <div className="px-4 pb-4 pt-3">
-                          <SlipRows slip={slipKedua} />
-                          <WaLink {...wa} posisi="hero" className="ad-wa-button mt-4 w-full">
-                            <WaIcon />
-                            {slipKedua.cta}
-                          </WaLink>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="mt-4 text-xs font-medium leading-snug text-black/60">{slip.note}</p>
-                  </div>
-
-                  <div className="hero-photo-frame mb-4 mr-4 aspect-[16/10] lg:col-start-1 lg:row-start-2 lg:aspect-auto lg:min-h-[12rem]">
+                <div className="relative pb-2 lg:pb-12 lg:pl-10">
+                  <div className="hero-photo-frame aspect-[16/10] w-full lg:aspect-[4/5] lg:rotate-[1.25deg]">
                     <img
                       src={hero.photo.src}
                       alt={hero.photo.alt}
-                      className="h-full w-full object-cover lg:absolute lg:inset-0"
+                      className="h-full w-full object-cover"
                       width={900}
-                      height={563}
+                      height={1125}
                     />
                   </div>
-                </div>
-              ) : (
-                <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
-                  <div className="space-y-5">{heroTeks}</div>
-
-                  <div className="relative pb-2 lg:pb-12 lg:pl-10">
-                    <div className="hero-photo-frame aspect-[16/10] w-full lg:aspect-[4/5] lg:rotate-[1.25deg]">
-                      <img
-                        src={hero.photo.src}
-                        alt={hero.photo.alt}
-                        className="h-full w-full object-cover"
-                        width={900}
-                        height={1125}
-                      />
-                    </div>
-                    <div className="ad-slip relative z-10 mx-auto -mt-10 w-[min(100%,22rem)] -rotate-1 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[22.5rem] lg:-rotate-2">
-                      <h2 className="ad-slip-head">{slip.title}</h2>
-                      <div className="px-4 pb-4 pt-3">
-                        <SlipRows slip={slip} />
-                        <p className="mt-2.5 text-xs font-medium leading-snug text-black/55">{slip.note}</p>
-                      </div>
+                  <div className="ad-slip relative z-10 mx-auto -mt-10 w-[min(100%,22rem)] -rotate-1 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[22.5rem] lg:-rotate-2">
+                    <h2 className="ad-slip-head">{slip.title}</h2>
+                    <div className="px-4 pb-4 pt-3">
+                      <SlipRows slip={slip} />
+                      {slip.keterangan ? (
+                        <p className="mt-3 text-sm font-semibold leading-snug text-black/80">{slip.keterangan}</p>
+                      ) : null}
+                      <p className="mt-2.5 text-xs font-medium leading-snug text-black/55">{slip.note}</p>
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
             </section>
 
             {children}

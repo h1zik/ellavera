@@ -23,6 +23,7 @@ import {
   DEFAULT_LEAD_FORM_FIELDS_JSON,
   leadFormFieldsJsonIssuesSummary,
 } from "@/lib/lead-form-config";
+import { requireAdmin } from "@/lib/require-admin";
 
 /** Browser / Prisma sering kirim `null`; koersi ke string untuk Zod. */
 const str = z.union([z.string(), z.null(), z.undefined()]).transform((v) => (v == null ? "" : String(v)));
@@ -198,6 +199,9 @@ const settingsSchema = z.object({
   });
 
 export async function PUT(request: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const json = (await request.json()) as unknown;
     const parsed = settingsSchema.safeParse(json);

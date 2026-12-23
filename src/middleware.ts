@@ -37,7 +37,7 @@ export async function middleware(request: NextRequest) {
       if (isLoginPath(pathname) && token && (await verifyAdminSessionTokenEdge(token))) {
         const next = request.nextUrl.searchParams.get("next");
         const dest =
-          next && next.startsWith("/") && !next.startsWith("//") ? next : "/admin";
+          next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/admin";
         return NextResponse.redirect(new URL(dest, request.url));
       }
       return NextResponse.next();

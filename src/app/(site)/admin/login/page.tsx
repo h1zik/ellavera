@@ -1,10 +1,11 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AdminLoginForm } from "@/components/admin/admin-login-form";
 import { ensureSeedData } from "@/lib/data";
 import { prisma } from "@/lib/prisma";
 
 function safeInternalPath(raw: string | undefined): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) {
     return "/admin";
   }
   return raw;
@@ -13,7 +14,7 @@ function safeInternalPath(raw: string | undefined): string {
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: { next?: string };
+  searchParams: Promise<{ next?: string }>;
 }) {
   await ensureSeedData();
   const settings = await prisma.siteSettings.findUnique({
@@ -23,7 +24,7 @@ export default async function AdminLoginPage({
   const siteName = settings?.siteName ?? "Ellavera";
   const tagline = settings?.tagline ?? "";
   const logoUrl = settings?.adminLogoUrl?.trim() || null;
-  const redirectAfterLogin = safeInternalPath(searchParams.next);
+  const redirectAfterLogin = safeInternalPath((await searchParams).next);
 
   const brandStyle = {
     "--brand-primary": settings?.primaryColor ?? "#26CCC2",
@@ -59,9 +60,13 @@ export default async function AdminLoginPage({
         </div>
         <AdminLoginForm redirectAfterLogin={redirectAfterLogin} />
         <p className="mt-6 text-center text-xs">
-          <a href="/" className="font-semibold text-black/50 underline underline-offset-4 hover:text-black">
+          <Link
+            href="/"
+            prefetch={false}
+            className="font-semibold text-black/50 underline underline-offset-4 hover:text-black"
+          >
             Kembali ke situs
-          </a>
+          </Link>
         </p>
       </div>
     </main>

@@ -25,7 +25,12 @@ export async function POST(request: Request) {
   }
 
   const expectedUser = process.env.ADMIN_USER || "admin";
-  const expectedPassword = process.env.ADMIN_PASSWORD || "ellavera123";
+  // Tanpa ADMIN_PASSWORD login ditolak: jangan pernah menaruh password bawaan di kode.
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  if (!expectedPassword) {
+    console.error("[admin login] ADMIN_PASSWORD belum di-set di environment server.");
+    return NextResponse.json({ error: "Login admin belum dikonfigurasi di server" }, { status: 503 });
+  }
 
   const { username, password } = parsed.data;
   if (username !== expectedUser || password !== expectedPassword) {

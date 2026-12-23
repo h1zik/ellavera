@@ -6,11 +6,10 @@ export { ADMIN_SESSION_COOKIE };
 const MAX_AGE_SEC = 60 * 60 * 24 * 7;
 
 export function getAdminSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    "ellavera-dev-change-admin-session-secret"
-  );
+  const secret = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD;
+  // Jangan beri nilai bawaan: siapa pun yang membaca kode bisa memalsukan sesi admin.
+  if (!secret) throw new Error("ADMIN_SESSION_SECRET atau ADMIN_PASSWORD wajib di-set di server");
+  return secret;
 }
 
 export function createAdminSessionToken(): string {

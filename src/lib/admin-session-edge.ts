@@ -40,11 +40,8 @@ function timingSafeEqualStr(a: string, b: string): boolean {
 }
 
 export function getAdminSessionSecretEdge(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    "ellavera-dev-change-admin-session-secret"
-  );
+  // Kosong = semua sesi ditolak (lihat verifyAdminSessionTokenEdge). Jangan beri nilai bawaan.
+  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || "";
 }
 
 export async function verifyAdminSessionTokenEdge(token: string | undefined): Promise<boolean> {

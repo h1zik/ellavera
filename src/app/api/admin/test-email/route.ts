@@ -2,9 +2,13 @@ import { NextResponse } from "next/server";
 import { parseRecipientList } from "@/lib/lead-email";
 import { resolveSmtpConfig, sendMail } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 
 /** Kirim email percobaan ke alamat penerima yang tersimpan. Route ini di balik session admin (middleware). */
 export async function POST() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const settings = await prisma.siteSettings.findUnique({
       where: { id: "default" },

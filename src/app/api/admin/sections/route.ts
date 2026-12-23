@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ADMIN_PAGE_CACHE_TAG, LANDING_CACHE_TAG } from "@/lib/data";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 
 const contentSchema = z.object({
   id: z.string().optional(),
@@ -40,6 +41,9 @@ const createSectionSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = createSectionSchema.parse(await request.json());
     const section = await prisma.section.create({
@@ -69,6 +73,9 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const payload = payloadSchema.parse(await request.json());
 

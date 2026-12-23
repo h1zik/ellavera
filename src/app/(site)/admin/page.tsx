@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import dynamic from "next/dynamic";
+import { redirect } from "next/navigation";
 import { getAdminPageData } from "@/lib/data";
+import { isAdminRequest } from "@/lib/require-admin";
 
 const AdminDashboard = dynamic(
   () => import("@/components/admin-dashboard").then((mod) => mod.AdminDashboard),
@@ -19,6 +21,8 @@ const AdminDashboard = dynamic(
 );
 
 export default async function AdminPage() {
+  if (!(await isAdminRequest())) redirect("/admin/login");
+
   const { settings, sections, leads } = await getAdminPageData();
 
   const brandStyle = {

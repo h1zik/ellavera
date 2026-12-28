@@ -52,6 +52,11 @@ export function waHref(layanan: string, kode: KodeHalaman): string {
   return waHrefWithText(`Halo Ellavera, saya mau konsultasi ${layanan}. (kode: ${kode})`);
 }
 
+/** Pesan khusus halaman (mis. "…tanya harga dan pilihan aroma parfum.") + kode halaman. */
+export function pesanDenganKode(pesan: string, kode: KodeHalaman): string {
+  return `${pesan} (kode: ${kode})`;
+}
+
 /** Metadata satu halaman iklan: title, description, canonical, Open Graph. */
 export function adMetadata(input: {
   slug: string;

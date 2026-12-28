@@ -1,95 +1,53 @@
-import Link from "next/link";
-import { AdBlock, AdCols, AdPage, AdSection, AdSubTitle, Ticks } from "@/components/iklan/ad-page";
+import model from "@/assets/iklan/skincare/model.webp";
+import sampel from "@/assets/iklan/skincare/sample.webp";
+import { AdKatalog } from "@/components/iklan/ad-katalog";
 import { IKLAN_FOTO, adMetadata } from "@/lib/iklan";
 
 export const metadata = adMetadata({
   slug: "maklon-skincare",
-  title: "Maklon Skincare & Body Care, Pabrik CPKB Grade A Bogor | Ellavera Beauty",
+  title: "Bikin Brand Skincare Sendiri | Ellavera Beauty Bogor",
   description:
-    "Maklon skincare dan body care dengan formula milik brand Anda. Minimal 1.000 pcs per produk. Pabrik CPKB Grade A di Gunung Sindur, Bogor, boleh dikunjungi.",
+    "Bikin brand skincare sendiri di pabrik CPKB Grade A, Gunung Sindur, Bogor. White label mulai 500 pcs per varian, Free BPOM. Maklon custom mulai 1.000 pcs per produk.",
   image: IKLAN_FOTO.pabrik,
 });
 
 export default function MaklonSkincarePage() {
   return (
-    <AdPage
+    <AdKatalog
       kode="G-MS"
-      layanan="maklon skincare"
+      pesan="Halo Ellavera, saya mau tanya harga dan pilihan produk skincare."
+      tema="skincare"
+      objek="produk"
       hero={{
-        title: "Maklon skincare dengan formula milik brand Anda",
-        sub: "Formula dibuat dari brief Anda dan diproduksi di pabrik bersertifikat CPKB Grade A di Gunung Sindur, Bogor. Silakan datang melihat pabriknya.",
-        photo: { src: IKLAN_FOTO.pabrik, alt: "Pabrik Ellavera Beauty" },
+        eyebrow: "Maklon skincare / Bogor",
+        judul: "skincare sendiri",
+        sub: "Pilih produk untuk merek Anda. Cek biaya produksi 500 pcs.",
+        foto: model,
+        alt: "Contoh serum dan krim dengan label merek sendiri",
       }}
-      slip={{
-        title: "Maklon skincare & body care",
-        rows: [
-          { label: "Formula", value: "Dibuat sesuai keinginan Anda" },
-          { label: "Minimal order", value: "1.000 pcs per produk" },
-          { label: "BPOM & merek", value: "Didampingi, atas nama brand Anda" },
+      harga={{
+        kategori: "Face care",
+        pilihan: [
+          { nama: "Micellar Cleansing Water", detail: "100 mL", harga: 21500 },
+          { nama: "Gentle Daily Gel Cleanser", detail: "100 mL", harga: 26000 },
+          { nama: "Clear Balance 2% BHA Cleanser", detail: "100 mL", harga: 29500 },
         ],
-        total: { label: "Harga", value: "Lewat quotation setelah sampel disetujui", text: true },
-        note: "Semua harga belum termasuk PPN.",
       }}
-      alur="custom"
-      faq={[
-        {
-          q: "Bisa order di bawah 1.000 pcs?",
-          a: (
-            <>
-              Untuk formula custom, minimal 1.000 pcs per produk. Kalau mau mulai lebih kecil, pilih{" "}
-              <Link href="/skincare-white-label">skincare white label</Link>, mulai 200 pcs.
-            </>
-          ),
-        },
-        {
-          q: "Berapa harganya?",
-          a: "Tergantung formula, bahan, dan kemasan. Harga dikirim lewat quotation setelah sampel disetujui, belum termasuk PPN.",
-        },
-        {
-          q: "BPOM-nya atas nama siapa?",
-          a: "Atas nama brand Anda. Kami dampingi prosesnya, termasuk pendaftaran merek.",
-        },
-        {
-          q: "Boleh datang ke pabrik?",
-          a: "Boleh. Pabrik kami di Gunung Sindur, Bogor. Kabari dulu lewat WhatsApp supaya kami siapkan jadwalnya.",
-        },
-      ]}
-      jumlahOptions={["1.000 pcs", "1.000 sampai 3.000 pcs", "Lebih dari 3.000 pcs", "Belum tahu"]}
-    >
-      <AdSection>
-        <AdCols>
-          <AdBlock title="Yang kami kerjakan untuk Anda">
-            <Ticks
-              items={[
-                "Membuat formula dan sampel dari brief Anda",
-                "Membantu memilih kemasan",
-                "Mendampingi pendaftaran BPOM dan merek (HAKI) atas nama brand Anda",
-                "Produksi dan pengecekan mutu di pabrik bersertifikat CPKB Grade A",
-              ]}
-            />
-          </AdBlock>
-          <AdBlock title="Cocok untuk siapa">
-            <Ticks
-              items={[
-                "Pemilik brand yang sudah jalan dan mau ganti atau tambah pabrik",
-                "Brand yang butuh formula khusus dengan kualitas stabil",
-                "Klinik, salon, MUA, atau influencer yang mau produk atas nama sendiri",
-              ]}
-            />
-            <AdSubTitle>Kurang cocok kalau Anda</AdSubTitle>
-            <Ticks
-              no
-              items={[
-                "Beli skincare satuan untuk dipakai sendiri",
-                <>
-                  Order di bawah 1.000 pcs. Untuk itu ada{" "}
-                  <Link href="/skincare-white-label">skincare white label mulai 200 pcs</Link>.
-                </>,
-              ]}
-            />
-          </AdBlock>
-        </AdCols>
-      </AdSection>
-    </AdPage>
+      whiteLabel="Pilih produk dari koleksi Ellavera, lalu gunakan merek Anda sendiri. Harga sudah termasuk kemasan primer dan stiker standar, belum termasuk dus luar."
+      custom={{
+        isi: "Diskusikan tekstur, bahan aktif dan kemasan untuk formula Anda.",
+        syarat: "*Per produk. Syarat dan ketentuan berlaku.",
+      }}
+      sampel={{
+        judul: (
+          <>
+            Coba sampel <i>dulu.</i>
+          </>
+        ),
+        isi: "Rp50.000 untuk 1 produk, belum termasuk PPN. Kenali tekstur dan rasanya di kulit sebelum memesan.",
+        foto: sampel,
+        alt: "Ilustrasi satu sampel skincare",
+      }}
+    />
   );
 }

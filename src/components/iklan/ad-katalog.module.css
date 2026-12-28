@@ -1,0 +1,530 @@
+/* Desain V3 halaman iklan katalog. Berdiri sendiri dari gaya retro di globals.css. */
+.shell {
+  --hijau: #00463d;
+  --brand-primary: #08776b;
+  --brand-secondary: #fbf8f3;
+  --hero-bg: #e3f6f5;
+  --serif: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  background: #edf6f3;
+  color: var(--hijau);
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: normal;
+}
+
+.skincare {
+  --hero-bg: #f9eee0;
+}
+
+.shell :global(.skip-to-main) {
+  color: #fff;
+}
+
+.shell :is(a, button):focus-visible {
+  outline: 3px solid #08776b;
+  outline-offset: 3px;
+}
+
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+  background: #fbf8f3;
+}
+
+.page h1,
+.page h2 {
+  text-wrap: balance;
+}
+
+.page h2 {
+  margin: 12px 0 20px;
+  font: normal 34px/1.08 var(--serif);
+  letter-spacing: -1.4px;
+}
+
+.page i {
+  font: italic 1.06em var(--serif);
+  letter-spacing: -0.05em;
+}
+
+.eyebrow {
+  font: bold 11px/1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cta {
+  display: block;
+  padding: 15px 8px;
+  border-radius: 35px;
+  background: var(--hijau);
+  color: #fff;
+  font: bold 16px/1.15 Arial, Helvetica, sans-serif;
+  text-align: center;
+  transition: background-color 0.15s;
+}
+
+.cta::after {
+  content: " →" / "";
+  padding-left: 6px;
+}
+
+.cta:hover {
+  background: #075f53;
+}
+
+/* ─── Header ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 5%;
+}
+
+.header img {
+  width: 118px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.header .cta {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: clamp(350px, 49svh, 460px);
+  padding: 19px 5%;
+  background: var(--hero-bg);
+}
+
+.heroFoto {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(74%, 345px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% bottom;
+}
+
+/* Foto skincare lebih tinggi dari hero: potong di sekitar wajah & produk. */
+.skincare .heroFoto {
+  object-position: center 28%;
+}
+
+/* Kabut di sisi teks supaya tulisan tetap terbaca. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hero-bg) 26%, transparent 58%);
+}
+
+.skincare .hero::before {
+  background: linear-gradient(90deg, var(--hero-bg) 26%, transparent 64%);
+}
+
+.heroTeks {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  margin: 14px 0;
+  font: bold clamp(32px, 9vw, 54px) / 0.99 Arial, Helvetica, sans-serif;
+  letter-spacing: -0.058em;
+}
+
+.hero h1 i {
+  display: block;
+  font-size: 0.92em;
+}
+
+.heroSub {
+  width: 40%;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.hero .cta {
+  position: absolute;
+  z-index: 2;
+  right: 5%;
+  bottom: 14px;
+  left: 5%;
+  box-shadow: 0 3px 18px #00352c1a;
+}
+
+/* ─── Pita penawaran ─── */
+.offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 5%;
+  background: var(--hijau);
+  color: #fff;
+}
+
+.offer > div + div {
+  padding-left: 5%;
+  border-left: 1px solid #ffffff70;
+}
+
+.offer p {
+  color: #c7f7e7;
+  font: bold clamp(9px, 2.6vw, 12px) / 1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.offer b {
+  display: block;
+  font-size: clamp(19px, 5.8vw, 30px);
+  letter-spacing: -0.9px;
+}
+
+.offer span {
+  display: block;
+  font-size: 11px;
+}
+
+/* ─── Bagian isi ─── */
+.section {
+  padding: 34px 6%;
+}
+
+.section > .cta {
+  margin-top: 20px;
+}
+
+.prices {
+  background: #f2f9f6;
+}
+
+.prices .lead {
+  margin-bottom: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 8px;
+  border-bottom: 1px solid #c0d6cf;
+  font: bold 15px/1.2 Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.choice strong {
+  flex-shrink: 0;
+  font-size: 1.07em;
+  text-align: right;
+}
+
+.choice small {
+  display: block;
+  margin-top: 5px;
+  font: 13px/1.2 Arial, Helvetica, sans-serif;
+}
+
+.choice[aria-pressed="true"] {
+  background: #d4eee6;
+  box-shadow: inset 3px 0 #08776b;
+}
+
+.sum {
+  padding: 18px;
+  background: var(--hijau);
+  color: #fff;
+  font-size: 13px;
+}
+
+.sum output {
+  display: block;
+  font: bold 27px/1.2 Arial, Helvetica, sans-serif;
+}
+
+.cara {
+  padding: 18px 0;
+  border-top: 1px solid #14584e55;
+}
+
+.cara > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cara h3 {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.cara span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.cara p {
+  margin-top: 8px;
+}
+
+.custom {
+  color: #75431f;
+}
+
+.sample {
+  background: #e5f6f2;
+}
+
+.sample > div {
+  padding: 30px 6% 20px;
+}
+
+.sample h2 {
+  margin-bottom: 12px;
+  font-size: 32px;
+}
+
+.sample .note {
+  color: #3e635c;
+  font-size: 12px;
+}
+
+.sample img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.factory {
+  background: #fffaf0;
+}
+
+.factory img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.factory p:not(.eyebrow) {
+  margin-bottom: 14px;
+}
+
+/* ─── Formulir (markup dari AdLeadForm, dipakai juga halaman iklan lain) ─── */
+.form {
+  background: #e4f4ef;
+}
+
+.form form {
+  margin-top: 18px;
+}
+
+.form :global(.retro-field-label) {
+  margin-bottom: 4px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.form :global(.retro-input) {
+  padding: 12px;
+  border: 1px solid #8fbcb3;
+  border-radius: 9px;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.form :global(.retro-input):focus {
+  border-color: #08776b;
+  box-shadow: 0 0 0 3px #08776b40;
+}
+
+.form :global(.ad-choice) {
+  border: 1px solid #8fbcb3;
+  box-shadow: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.form :global(.ad-choice):has(input:checked) {
+  border-color: #08776b;
+  background: #d4eee6;
+  box-shadow: inset 0 0 0 1px #08776b;
+  color: inherit;
+}
+
+.form :global(.ad-choice):has(input:focus-visible) {
+  box-shadow: 0 0 0 3px #08776b66;
+}
+
+.form :global(.ad-choice) input {
+  accent-color: var(--hijau);
+}
+
+.form :global(.ad-wa-button) {
+  padding: 15px 8px;
+  border: 0;
+  border-radius: 35px;
+  background: var(--hijau);
+  box-shadow: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form :global(.ad-wa-button):hover {
+  background: #075f53;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+/* ─── Footer & bar HP ─── */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 5%;
+  background: var(--hijau);
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer a:focus-visible {
+  outline-color: #c7f7e7;
+}
+
+.bar {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  visibility: hidden;
+  padding: 8px 5% calc(8px + env(safe-area-inset-bottom));
+  background: #fbf8f3;
+  box-shadow: 0 -3px 18px #00362816;
+  transform: translateY(110%);
+  transition:
+    transform 0.15s,
+    visibility 0.15s;
+}
+
+.barTampil {
+  visibility: visible;
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  /* Ruang untuk bar HP di bawah footer. */
+  .shell {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .form :is(input, select, button) {
+    scroll-margin-bottom: 90px;
+  }
+}
+
+@media (min-width: 701px) {
+  .bar {
+    display: none;
+  }
+
+  .page h2 {
+    font-size: 44px;
+  }
+
+  .hero {
+    height: 520px;
+    padding: 65px 7%;
+  }
+
+  .heroFoto {
+    width: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 16%);
+  }
+
+  .hero::before,
+  .skincare .hero::before {
+    content: none;
+  }
+
+  .heroSub {
+    font-size: 18px;
+  }
+
+  .hero .cta {
+    right: auto;
+    bottom: 68px;
+    left: 7%;
+    width: 340px;
+  }
+
+  .offer {
+    justify-content: space-around;
+  }
+
+  .section {
+    padding: 50px 10%;
+  }
+
+  .choice {
+    font-size: 19px;
+  }
+
+  .sample {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .sample > div {
+    padding: 30px 12%;
+  }
+
+  .sample h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+  }
+
+  .factory img {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .cta {
+    transition: none;
+  }
+}

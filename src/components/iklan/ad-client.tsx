@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import {
   IKLAN_EVENT,
   IKLAN_KONVERSI,
+  pesanDenganKode,
   waHref,
   waHrefWithText,
   type KodeHalaman,
@@ -56,21 +57,23 @@ function catatFormulirLaluBuka(kode: KodeHalaman, tujuan: string): void {
   window.setTimeout(buka, TUNGGU_KONVERSI_MS);
 }
 
-type WaLinkProps = {
+/** `layanan` = kalimat pesan bawaan ("…konsultasi {layanan}"); `pesan` = kalimat khusus halaman. */
+type IsiPesan = { layanan: string; pesan?: undefined } | { pesan: string; layanan?: undefined };
+
+type WaLinkProps = IsiPesan & {
   kode: KodeHalaman;
-  layanan: string;
   posisi: Exclude<PosisiTombol, "formulir">;
   className?: string;
   children: ReactNode;
 };
 
 /** Tombol/tautan WhatsApp dengan pesan otomatis berisi kode halaman. */
-export function WaLink({ kode, layanan, posisi, className, children }: WaLinkProps) {
+export function WaLink({ kode, layanan, pesan, posisi, className, children }: WaLinkProps) {
   return (
     <a
       className={className}
       data-posisi={posisi}
-      href={waHref(layanan, kode)}
+      href={pesan === undefined ? waHref(layanan, kode) : waHrefWithText(pesanDenganKode(pesan, kode))}
       onClick={() => catat(kode, posisi)}
     >
       {children}
@@ -78,9 +81,8 @@ export function WaLink({ kode, layanan, posisi, className, children }: WaLinkPro
   );
 }
 
-type AdLeadFormProps = {
+type AdLeadFormProps = IsiPesan & {
   kode: KodeHalaman;
-  layanan: string;
   jumlahOptions: readonly string[];
   children: ReactNode;
 };
@@ -89,7 +91,7 @@ type AdLeadFormProps = {
  * Formulir tanpa server: isi formulir dibuka sebagai pesan WhatsApp ke nomor lead Google.
  * `children` = isi tombol kirim (ikon + teks).
  */
-export function AdLeadForm({ kode, layanan, jumlahOptions, children }: AdLeadFormProps) {
+export function AdLeadForm({ kode, layanan, pesan, jumlahOptions, children }: AdLeadFormProps) {
   const [error, setError] = useState("");
 
   function onSubmit(ev: FormEvent<HTMLFormElement>) {
@@ -105,9 +107,12 @@ export function AdLeadForm({ kode, layanan, jumlahOptions, children }: AdLeadFor
       return;
     }
     setError("");
+    const isian = `Nama: ${nama}\nKota: ${kota}\nBrand: ${brand}\nRencana jumlah: ${jumlah}`;
+    // Kode halaman ikut tepat sekali: di kalimat pembuka (pesan khusus) atau di baris terakhir.
     const msg =
-      `Halo Ellavera, saya mau tanya ${layanan}.\n` +
-      `Nama: ${nama}\nKota: ${kota}\nBrand: ${brand}\nRencana jumlah: ${jumlah}\n(kode: ${kode})`;
+      pesan === undefined
+        ? `Halo Ellavera, saya mau tanya ${layanan}.\n${isian}\n(kode: ${kode})`
+        : `${pesanDenganKode(pesan, kode)}\n${isian}`;
     catatFormulirLaluBuka(kode, waHrefWithText(msg));
   }
 

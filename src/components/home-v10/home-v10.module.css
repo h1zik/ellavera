@@ -1,0 +1,862 @@
+/*
+ * Homepage desain V10.2. Berdiri sendiri dari gaya retro di globals.css; semua selector
+ * memakai class lokal supaya tidak bocor ke halaman lain. Gaya dasar = desktop,
+ * HP ditimpa di @media (max-width: 800px) — batas yang sama dengan paket desain.
+ */
+.page {
+  background: #fcf9f3;
+  color: #073e37;
+  font: clamp(15px, 1.15vw, 19px) / 1.55 var(--font-dm), sans-serif;
+  letter-spacing: normal;
+}
+
+.page :is(h1, h2, h3) {
+  font: bold 4.6vw/0.99 var(--font-cg), serif;
+  letter-spacing: -0.055em;
+}
+
+.page em {
+  color: #08796a;
+}
+
+.page small {
+  display: block;
+  margin-bottom: 1.5vw;
+  font: bold clamp(11px, 0.85vw, 16px) var(--font-dm), sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.page p {
+  margin: 1em 0;
+}
+
+.page :is(a, button):hover {
+  opacity: 0.8;
+}
+
+.page :focus-visible {
+  outline: 3px solid #b85e1e;
+  outline-offset: 4px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 16px 24px;
+  border-radius: 50px;
+  background: #005449;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.cta::after {
+  content: "";
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.link {
+  border-bottom: 1px solid;
+  font-size: 0.94em;
+  font-weight: bold;
+}
+
+/* ─── Header ─── */
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6%;
+  background: #f2faf7;
+  font-size: 15px;
+}
+
+.header img {
+  width: 98px;
+}
+
+.header .cta {
+  padding: 11px 19px;
+  font-size: 13px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vw;
+}
+
+.menu {
+  display: none;
+}
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 50vw;
+  padding: 4vw 0 4vw 8%;
+  background: linear-gradient(110deg, #f6faf3, #c3e9ec);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 37.5%;
+  background: url("../../assets/home-v10/hero.webp") 50% top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%);
+  mask-image: linear-gradient(90deg, transparent, black 8%);
+}
+
+.hero h1 {
+  font-size: 6.9vw;
+  line-height: 0.9;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 0.22em;
+  font-size: 0.72em;
+}
+
+.hero p {
+  max-width: 36vw;
+  margin: 2vw 0;
+  font-size: clamp(16px, 1.35vw, 24px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+
+.proof {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-evenly;
+  padding: 1.4vw 6%;
+  background: #033e39;
+  color: #fff;
+  font-size: clamp(14px, 1.12vw, 20px);
+}
+
+.proof i {
+  color: #b5e9d9;
+}
+
+/* ─── Kategori produk ─── */
+.categories {
+  padding: 3vw 6% 0;
+  text-align: center;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 26px 0;
+  border-block: 1px solid #dbd6c9;
+}
+
+.types div {
+  border-right: 1px solid #dbd6c9;
+  font: bold 2.5vw var(--font-cg), serif;
+}
+
+.types div:last-child {
+  border-right: 0;
+}
+
+.types p {
+  margin: 7px 0 0;
+  font: 15px/1.5 var(--font-dm), sans-serif;
+}
+
+/* ─── Layanan ─── */
+.title {
+  padding: 4vw 0 1vw;
+  background: linear-gradient(#fcf9f3, #f3e5d5);
+  text-align: center;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f9f1e6;
+}
+
+/* Subgrid: judul, teks, dan tombol kedua kartu sejajar walau panjang teksnya beda. */
+.pair article {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  padding: 0 4vw 4vw;
+  text-align: center;
+}
+
+/* Satu gambar 3:1 berisi dua kelompok produk: separuh kiri White Label, separuh kanan Custom. */
+.art {
+  width: 50vw;
+  height: 33.33333vw;
+  margin: 0 -4vw -2vw;
+  background: url("../../assets/home-v10/layanan.webp") left top / 200% auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, black 12%, black 81%, transparent 99%);
+  mask-image: linear-gradient(transparent, black 12%, black 81%, transparent 99%);
+}
+
+.pair article + article .art {
+  background-position: right top;
+}
+
+.pair h3 {
+  position: relative;
+  font-size: 4.3vw;
+  line-height: 1.1;
+}
+
+.pair b {
+  display: block;
+  margin-top: 12px;
+  color: #11675d;
+  font-size: 1.1em;
+}
+
+.pair p {
+  max-width: 34em;
+  margin: 1vw auto 1.5vw;
+  text-wrap: pretty;
+}
+
+.pair .link {
+  padding: 3px 0;
+  color: #075348;
+}
+
+.pair .link::after {
+  content: " →";
+}
+
+.pair .note {
+  display: block;
+  max-width: 32em;
+  margin: 14px auto 0;
+  font-size: 0.9em;
+  text-wrap: balance;
+}
+
+.note u {
+  text-underline-offset: 4px;
+}
+
+/* ─── Parfum ─── */
+.frag {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48vw;
+  padding: 4vw 49% 4vw 7%;
+  background: linear-gradient(120deg, #f3faf5, #d4eee9);
+}
+
+.frag::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 48vw;
+  background: url("../../assets/home-v10/sampel.webp") left center / 200% auto no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%);
+  mask-image: linear-gradient(90deg, transparent, black 12%);
+}
+
+.frag h2 {
+  font-size: 5.25vw;
+}
+
+.frag p {
+  max-width: 36vw;
+  margin: 1.5vw 0;
+  font-size: 1.12em;
+}
+
+.frag .cta {
+  margin-top: 1.8vw;
+}
+
+/* ─── R&D ─── */
+.lab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 41vw;
+  padding: 0 6% 0 53%;
+  background: #f7f1e5;
+}
+
+.lab h2 {
+  font-size: 4vw;
+}
+
+.lab p {
+  max-width: 34vw;
+  margin-bottom: 0;
+}
+
+.samples {
+  width: 41vw;
+  height: 41vw;
+  margin-top: -41vw;
+  background: url("../../assets/home-v10/sampel.webp") right center / 200% auto;
+  -webkit-mask-image: linear-gradient(90deg, black 85%, transparent);
+  mask-image: linear-gradient(90deg, black 85%, transparent);
+}
+
+/* ─── Proses ─── */
+.process {
+  padding: 4.5vw 7%;
+  background: #07443d;
+  color: #f9f6ec;
+}
+
+.process h2 {
+  font-size: 4.5vw;
+}
+
+.process em {
+  color: #a3e9d7;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3vw;
+  margin-top: 3vw;
+}
+
+.steps div {
+  padding-top: 1.4vw;
+  border-top: 1px solid #82a9a0;
+}
+
+.steps span {
+  display: block;
+  color: #9fe3d2;
+  font: italic bold 2.7vw var(--font-cg), serif;
+}
+
+.steps b {
+  display: block;
+  margin: 0.7vw 0;
+  font-size: 1.1em;
+}
+
+.steps p {
+  margin: 0;
+  color: #d2e8e3;
+}
+
+/* ─── FAQ ─── */
+.faq,
+.contact {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 5%;
+  padding: 5vw 7%;
+}
+
+.faq details {
+  padding: 16px 0;
+  border-bottom: 1px solid #c3d1c9;
+}
+
+.faq summary {
+  position: relative;
+  padding-right: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: -10px;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+/* ─── Kontak ─── */
+.contact {
+  background: #f7f1e5;
+}
+
+.contact .address {
+  white-space: pre-line;
+}
+
+.contact li {
+  margin-top: 12px;
+}
+
+.contact .link {
+  overflow-wrap: anywhere;
+}
+
+/* <LeadForm> dipakai bersama; tampilannya disesuaikan hanya di dalam section ini. */
+.form form {
+  gap: 18px;
+}
+
+.form :global(.retro-field-label) {
+  margin-bottom: 6px;
+  color: inherit;
+  font-size: 14px;
+}
+
+.form :global(.retro-field-label) span {
+  color: inherit;
+  font-weight: normal;
+}
+
+.form :global(.retro-input) {
+  padding: 12px 16px;
+  border: 1px solid #7c9a92;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.form :global(.retro-input):focus {
+  border-color: #005449;
+  outline: 3px solid #b85e1e;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form :global(.retro-input)::placeholder {
+  color: #5c7570;
+}
+
+/* Bergaris, tidak terisi: tombol terisi di bawahnya tetap WhatsApp. */
+.form :global(.retro-button) {
+  justify-self: start;
+  padding: 14px 26px;
+  border: 1.5px solid #005449;
+  border-radius: 50px;
+  background: none;
+  box-shadow: none;
+  color: #005449;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form :global(.retro-button):is(:hover, :active) {
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.form p {
+  margin: 0;
+}
+
+/* ─── Footer ─── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4vw 7%;
+  background: linear-gradient(115deg, #e2f6f2, #c1eae3);
+}
+
+.footer h2 {
+  font-size: 4vw;
+}
+
+.footer p {
+  margin-bottom: 0;
+}
+
+.footer .cta {
+  scroll-margin-block: 40px;
+}
+
+.footer .cta:target {
+  outline: 3px solid #b85e1e;
+  outline-offset: 5px;
+}
+
+.end {
+  padding: 21px;
+  background: #053f39;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .page small {
+    margin-bottom: 13px;
+    font-size: 10px;
+  }
+
+  .page h2 {
+    font-size: 10.5vw;
+  }
+
+  .header {
+    gap: 16px;
+    padding: 12px 5%;
+    font-size: 14px;
+  }
+
+  .header img {
+    width: 78px;
+  }
+
+  .header .cta {
+    gap: 12px;
+    margin-left: auto;
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .navOpen {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    padding: 22px;
+    background: #fbf8f2;
+  }
+
+  .menu {
+    position: relative;
+    display: block;
+    width: 23px;
+    height: 11px;
+    border-block: 1.5px solid;
+  }
+
+  /* Area sentuh lebih besar dari gambar dua garisnya. */
+  .menu::before {
+    content: "";
+    position: absolute;
+    inset: -17px -11px;
+  }
+
+  .hero {
+    display: block;
+    padding: 0 5% 28px;
+    background: #e5f5f2;
+  }
+
+  .hero::before {
+    width: 100%;
+    height: 134vw;
+    -webkit-mask-image: linear-gradient(black 90%, transparent);
+    mask-image: linear-gradient(black 90%, transparent);
+  }
+
+  .lead {
+    height: 131vw;
+    padding-top: 13vw;
+  }
+
+  .lead small {
+    margin-bottom: 3vw;
+    font-size: 2.25vw;
+    letter-spacing: 0.12em;
+  }
+
+  .hero h1 {
+    font-size: 11.3vw;
+    line-height: 0.95;
+  }
+
+  .hero h1 span {
+    font-size: 0.68em;
+  }
+
+  .hero p {
+    max-width: none;
+    margin: 1px 3px 19px;
+    font-size: 14px;
+  }
+
+  .row {
+    gap: 3.4vw;
+  }
+
+  .row .cta {
+    gap: 12px;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .row .link {
+    font-size: 13px;
+  }
+
+  .proof {
+    padding: 18px 3px;
+    font-size: 11px;
+  }
+
+  .categories {
+    padding: 34px 5% 0;
+  }
+
+  .types {
+    grid-template-columns: 1fr 1fr;
+    gap: 21px 0;
+  }
+
+  .types div {
+    font-size: 7vw;
+  }
+
+  .types div:nth-child(even) {
+    border-right: 0;
+  }
+
+  .types p {
+    font-size: 13px;
+  }
+
+  .title {
+    padding: 42px 4% 25px;
+  }
+
+  .title h2 {
+    font-size: 11.4vw;
+  }
+
+  .pair {
+    display: block;
+  }
+
+  .pair article {
+    display: block;
+    padding: 0 6vw 32px;
+  }
+
+  .pair article + article {
+    padding-bottom: 10vw;
+  }
+
+  .art {
+    width: 100vw;
+    height: 66.66667vw;
+    margin: 0 -6vw -3vw;
+  }
+
+  .pair h3 {
+    font-size: 12vw;
+  }
+
+  .pair b {
+    font-size: 14px;
+  }
+
+  .pair p {
+    margin: 10px auto 17px;
+  }
+
+  .pair .note {
+    font-size: 13px;
+  }
+
+  .frag {
+    display: block;
+    aspect-ratio: 9 / 16;
+    min-height: auto;
+    padding: 12vw 7%;
+    background: url("../../assets/home-v10/parfum-mobile.webp") center / 100% auto no-repeat;
+  }
+
+  .frag::before {
+    inset: 0;
+    width: auto;
+    background: linear-gradient(#e2f9f5af, transparent 66%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .frag h2 {
+    font-size: 13vw;
+  }
+
+  .frag p {
+    max-width: 78%;
+    margin: 1em 0;
+    font-size: 15px;
+  }
+
+  .frag .cta {
+    margin-top: 3.1em;
+  }
+
+  .lab {
+    display: block;
+    height: auto;
+    padding: 42px 7% 0;
+    background: linear-gradient(#fbf8f2, #eee9da);
+  }
+
+  .lab h2 {
+    font-size: 10.5vw;
+  }
+
+  .lab p {
+    max-width: none;
+  }
+
+  .samples {
+    width: auto;
+    height: 50vw;
+    margin-top: 0;
+    background-position: center;
+    background-size: 100% auto;
+    -webkit-mask-image: linear-gradient(transparent, black 16%);
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+
+  .process {
+    padding: 40px 7%;
+  }
+
+  .process h2 {
+    font-size: 10vw;
+  }
+
+  .steps {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .steps div {
+    position: relative;
+    padding: 15px 0 15px 47px;
+  }
+
+  .steps div:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps span {
+    position: absolute;
+    top: 11px;
+    left: 0;
+    font-size: 29px;
+  }
+
+  .steps b {
+    margin: 0 0 5px;
+    font-size: 16px;
+  }
+
+  .steps p {
+    font-size: 14px;
+  }
+
+  .faq,
+  .contact {
+    display: block;
+    padding: 40px 7%;
+  }
+
+  .faq h2 {
+    margin-bottom: 6vw;
+  }
+
+  .faq summary {
+    font-size: 14px;
+  }
+
+  .form {
+    margin-top: 28px;
+  }
+
+  .footer {
+    display: block;
+    padding: 38px 7%;
+  }
+
+  .footer h2 {
+    font-size: 11vw;
+  }
+
+  .footer .cta {
+    margin-top: 23px;
+  }
+}
+
+@media (max-width: 365px) {
+  .row .cta,
+  .row .link {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 355px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .proof {
+    font-size: 9px;
+  }
+
+  .frag {
+    padding-bottom: 84vw;
+    background-color: #ddf6f5;
+    background-position: bottom;
+  }
+
+  .frag h2 {
+    font-size: 11vw;
+  }
+
+  .frag p {
+    max-width: 100%;
+  }
+}
